@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #e4e4e7;
+  --panel-bg: #0f1115;
+  --panel-border: #27272a;
+  --accent: #3b82f6;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --text-muted: #a1a1aa;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel-bg);
+  --color-border: var(--panel-border);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-muted: var(--text-muted);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Slide-in animation for AssessmentReport */
+@keyframes slide-in-from-right {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-in { animation-fill-mode: both; }
+.slide-in-from-right { animation-name: slide-in-from-right; }
+.fade-in { animation-name: fade-in; }
+.duration-200 { animation-duration: 200ms; }
+.duration-300 { animation-duration: 300ms; }
+
+/* Custom scrollbar for MissionBriefing */
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--panel-border); border-radius: 999px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #52525b; }
+
+/* Prose overrides for MissionBriefing markdown */
+.prose-aerospace h1, .prose-aerospace h2, .prose-aerospace h3 {
+  color: var(--foreground);
+  font-weight: 700;
+}
+.prose-aerospace p { color: rgba(228, 228, 231, 0.8); line-height: 1.7; }
+.prose-aerospace strong { color: var(--foreground); }
+.prose-aerospace code {
+  color: var(--accent);
+  background: rgba(59, 130, 246, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+.prose-aerospace a { color: var(--accent); }
+.prose-aerospace hr { border-color: var(--panel-border); }
+
+/* react-resizable-panels handle visibility */
+[data-panel-resize-handle-enabled] { touch-action: none; }
+
